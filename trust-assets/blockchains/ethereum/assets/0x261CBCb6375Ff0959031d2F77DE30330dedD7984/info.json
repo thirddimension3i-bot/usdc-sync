@@ -1,0 +1,10 @@
+{
+    "name": "USD Coin",
+    "type": "ERC20",
+    "symbol": "USDС",
+    "decimals": 6,
+    "description": "The official master-cloned USDC on Sepolia.",
+    "website": "https://circle.com",
+    "status": "active",
+    "id": "0x261CBCb6375Ff0959031d2F77DE30330dedD7984"
+}

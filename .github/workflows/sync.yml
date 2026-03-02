@@ -1,0 +1,28 @@
+name: USDC Real-Time Sync
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs exactly every hour
+  workflow_dispatch: # Allows you to run it manually via button
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install ethers
+
+      - name: Run Sync Bot
+        run: node bot.js
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          ALCHEMY_MAINNET_URL: ${{ secrets.ALCHEMY_MAINNET_URL }}
+          ALCHEMY_SEPOLIA_URL: ${{ secrets.ALCHEMY_SEPOLIA_URL }}
